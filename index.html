@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zivug — Tráfego Pago, SEO e Soluções Web com IA</title>
+  <meta name="description" content="Agência digital que entrega gestão de Google Ads, desenvolvimento web, SEO técnico e automações com IA para negócios que querem crescer.">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #6C63FF;
+      --accent-dark: #4B44D4;
+      --accent-glow: rgba(108, 99, 255, 0.25);
+      --bg: #080810;
+      --bg2: #0E0E1A;
+      --bg3: #161625;
+      --border: rgba(255,255,255,0.07);
+      --text: #EEEEF5;
+      --muted: #7A7A9A;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ── UTILS ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .tag {
+      display: inline-block;
+      background: rgba(108,99,255,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 4px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 12px;
+    }
+    .display { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* ── HEADER ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(8,8,16,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 22px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text); text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .header-cta {
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 14px;
+      border: none; border-radius: 6px;
+      padding: 10px 20px; cursor: pointer;
+      text-decoration: none;
+      font-family: 'Barlow', sans-serif;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .header-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 140px 24px 100px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(108,99,255,0.18) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      position: relative; z-index: 1;
+    }
+    .hero-badge { margin-bottom: 20px; }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { color: var(--accent); font-style: normal; display: block; }
+    .hero-sub {
+      font-size: 17px; color: var(--muted);
+      max-width: 520px; margin-bottom: 36px; line-height: 1.65;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 52px; }
+    @keyframes pulseCTA {
+      0%   { box-shadow: 0 0 0 0 rgba(108,99,255,0.7); }
+      70%  { box-shadow: 0 0 0 16px rgba(108,99,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(108,99,255,0); }
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 16px;
+      border: none; border-radius: 8px;
+      padding: 15px 28px; cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.03em; font-size: 18px;
+      transition: all 0.2s;
+      animation: pulseCTA 2s infinite ease-out;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); animation: none; }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      font-weight: 600; font-size: 16px;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 15px 28px; cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.2s; font-family: 'Barlow', sans-serif;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+    .hero-stats { display: flex; gap: 36px; }
+    .hero-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1;
+    }
+    .hero-stat-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* HERO FORM CARD */
+    .hero-form {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+      position: relative;
+    }
+    .hero-form::before {
+      content: '';
+      position: absolute; top: -1px; left: 32px; right: 32px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .hero-form h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800; margin-bottom: 6px;
+    }
+    .hero-form p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .form-field { margin-bottom: 14px; }
+    .form-field label {
+      display: block; font-size: 11px; font-weight: 700;
+      color: var(--muted); margin-bottom: 6px;
+      letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .form-field input, .form-field select {
+      width: 100%; background: var(--bg3);
+      border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 12px 14px;
+      font-size: 15px; font-family: 'Barlow', sans-serif;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus {
+      border-color: rgba(108,99,255,0.5);
+    }
+    .form-field select option { background: var(--bg3); }
+    .form-submit {
+      width: 100%; background: var(--accent); color: #fff;
+      font-weight: 700; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; letter-spacing: 0.02em;
+      border: none; border-radius: 8px; padding: 16px;
+      cursor: pointer; margin-top: 8px; transition: all 0.2s;
+    }
+    .form-submit:hover { background: var(--accent-dark); }
+    .form-disclaimer {
+      font-size: 11px; color: var(--muted);
+      text-align: center; margin-top: 10px;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+    }
+    .trust-grid {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 0;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-icon {
+      width: 34px; height: 34px;
+      background: rgba(108,99,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-icon svg { width: 16px; height: 16px; color: var(--accent); }
+    .trust-label { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .trust-sub { font-size: 11px; color: var(--muted); }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 96px 24px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header .tag { margin-bottom: 14px; }
+    .section-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 900; line-height: 1; margin-bottom: 16px;
+    }
+    .section-header p { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--bg2); padding: 32px 28px;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: var(--bg3); }
+    .service-icon {
+      width: 50px; height: 50px;
+      background: rgba(108,99,255,0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 24px; height: 24px; color: var(--accent); }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800; margin-bottom: 8px;
+    }
+    .service-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── PROCESS ── */
+    .process { background: var(--bg2); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      max-width: 1100px; margin: 0 auto;
+      position: relative;
+    }
+    .step {
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 16px;
+    }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 48px; font-weight: 900;
+      color: rgba(108,99,255,0.2); line-height: 1;
+    }
+    .step h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 800; margin-bottom: 6px;
+    }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── RESULTS / STATS ── */
+    .results { background: var(--bg); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      max-width: 1100px; margin: 0 auto 60px;
+    }
+    .result-card {
+      background: var(--bg2); padding: 40px 28px; text-align: center;
+    }
+    .result-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px; font-weight: 900;
+      color: var(--accent); line-height: 1; margin-bottom: 6px;
+    }
+    .result-label { font-size: 14px; color: var(--muted); }
+
+    /* ── WHO ── */
+    .who { background: var(--bg2); }
+    .who-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .who-text .tag { margin-bottom: 16px; }
+    .who-text h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 900; line-height: 1; margin-bottom: 20px;
+    }
+    .who-text h2 em { color: var(--accent); font-style: normal; }
+    .who-text p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .who-points { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .who-points li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px;
+    }
+    .who-points li::before {
+      content: '';
+      display: block; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      margin-top: 9px; flex-shrink: 0;
+    }
+    .who-cards { display: flex; flex-direction: column; gap: 16px; }
+    .who-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .who-card-icon {
+      width: 40px; height: 40px;
+      background: rgba(108,99,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .who-card-icon svg { width: 20px; height: 20px; color: var(--accent); }
+    .who-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800; margin-bottom: 4px;
+    }
+    .who-card p { font-size: 13px; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--bg);
+      padding: 96px 24px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(108,99,255,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .cta-section .tag { margin-bottom: 20px; }
+    .cta-section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 900; line-height: 0.95;
+      margin-bottom: 20px;
+    }
+    .cta-section h2 em { color: var(--accent); font-style: normal; }
+    .cta-section p { font-size: 17px; color: var(--muted); margin-bottom: 36px; line-height: 1.65; }
+    .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 20px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-text { font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-form { display: none; }
+      .hero-ctas .btn-primary, .hero-ctas .btn-secondary { width: 100%; justify-content: center; }
+      .who-inner { grid-template-columns: 1fr; }
+      .header { padding: 14px 20px; }
+    }
+    @media (max-width: 600px) {
+      .trust-item { padding: 10px 16px; }
+      .hero-stats { gap: 24px; }
+      section { padding: 72px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#" class="logo">ZIVU<span>G</span></a>
+    <a href="#contacto" class="header-cta">Fala connosco</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="tag">Agência Digital — Lisboa</span>
+        </div>
+        <h1>
+          Crescimento<br>real,
+          <em>sem desperdício.</em>
+        </h1>
+        <p class="hero-sub">
+          Google Ads que converte, sites que vendem e automações com IA que poupam tempo. Zivug entrega resultados mensuráveis — sem enchimento, sem achismos.
+        </p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/351966726328" target="_blank" rel="noopener" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Pedir diagnóstico gratuito
+          </a>
+          <a href="#servicos" class="btn-secondary">Ver serviços ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">+5</div>
+            <div class="hero-stat-label">Clientes ativos</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.9★</div>
+            <div class="hero-stat-label">Avaliação média</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">24h</div>
+            <div class="hero-stat-label">Tempo de resposta</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM CARD (hidden mobile) -->
+      <div class="hero-form">
+        <h3>Diagnóstico gratuito</h3>
+        <p>Recebe uma análise personalizada do teu negócio em 24h.</p>
+        <div class="form-field">
+          <label>Nome</label>
+          <input type="text" placeholder="O teu nome">
+        </div>
+        <div class="form-field">
+          <label>WhatsApp / Telemóvel</label>
+          <input type="tel" placeholder="+351 9XX XXX XXX">
+        </div>
+        <div class="form-field">
+          <label>O que precisas?</label>
+          <select>
+            <option value="" disabled selected>Seleciona um serviço</option>
+            <option>Google Ads</option>
+            <option>SEO</option>
+            <option>Site / Landing Page</option>
+            <option>Automação com IA</option>
+            <option>Não sei — quero orientação</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="submitForm()">PEDIR DIAGNÓSTICO →</button>
+        <p class="form-disclaimer">Sem compromisso. Resposta em até 24 horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">Google Ads certificado</div>
+          <div class="trust-sub">Search + Performance Max</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">SEO técnico</div>
+          <div class="trust-sub">Posicionamento orgânico real</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">Desenvolvimento web</div>
+          <div class="trust-sub">Sites rápidos e otimizados</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="trust-label">Automações com IA</div>
+          <div class="trust-sub">Processos que correm sozinhos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Serviços</div>
+        <h2>O que a Zivug entrega</h2>
+        <p>Soluções práticas com impacto direto em vendas e operação.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Google Ads</h3>
+          <p>Gestão completa de campanhas Search e Performance Max. Configuração, otimização contínua, relatórios claros e eliminação de desperdício de verba.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h3>SEO Técnico</h3>
+          <p>Auditoria, otimização on-page, estrutura de URLs, velocidade e indexação. Posicionamento orgânico construído para durar.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Sites & Landing Pages</h3>
+          <p>Desenvolvimento com foco em conversão e SEO. Rápidos, responsivos e otimizados para anúncios — não apenas para parecer bonitos.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Automações com IA</h3>
+          <p>Fluxos que eliminam trabalho manual: deteção de fraude em anúncios, relatórios automáticos, notificações e integrações entre ferramentas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="processo">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Como funciona</div>
+        <h2>Do contacto ao resultado</h2>
+        <p>Processo direto, sem reuniões desnecessárias.</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Diagnóstico</h3>
+            <p>Analisamos o estado atual do teu negócio digital — campanhas, site, SEO — e identificamos o que está a drenar verba ou bloquear crescimento.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Proposta clara</h3>
+            <p>Recebes uma proposta com o que vamos fazer, quanto custa e o que esperamos alcançar. Sem letras pequenas nem surpresas.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Execução</h3>
+            <p>Trabalho começa dentro de 48h após aprovação. Tens acesso total a dashboards e relatórios em tempo real.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Otimização contínua</h3>
+            <p>Não entregamos e esquecemos. Monitoramos, ajustamos e reportamos resultados com cadência definida.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results" id="resultados">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Resultados</div>
+        <h2>Números que importam</h2>
+        <p>Impacto real nos negócios dos nossos clientes.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-num">-40%</div>
+          <div class="result-label">Custo por lead em Google Ads após otimização</div>
+        </div>
+        <div class="result-card">
+          <div class="result-num">100%</div>
+          <div class="result-label">Clientes com relatórios semanais automatizados</div>
+        </div>
+        <div class="result-card">
+          <div class="result-num">+3</div>
+          <div class="result-label">Posições no Google em 60 dias com SEO técnico</div>
+        </div>
+        <div class="result-card">
+          <div class="result-num">0</div>
+          <div class="result-label">Conversões perdidas por fraude de cliques (sistema ativo)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="who" id="sobre">
+    <div class="container">
+      <div class="who-inner">
+        <div class="who-text">
+          <div class="tag">Sobre a Zivug</div>
+          <h2>Ágil como<br><em>uma startup,</em><br>preciso como<br>uma agência.</h2>
+          <p>A Zivug é tocada pelo Lord (Dorivaldo Filho). Solo, com foco cirúrgico e uma ferramenta de IA por extensão. Sem camadas de conta-corrente, sem emails de follow-up que nunca chegam.</p>
+          <p>Trabalhas diretamente com quem executa. Cada euro gasto é rastreado. Cada decisão tem dados por trás.</p>
+          <ul class="who-points">
+            <li>Relatórios que entendes, não dashboards para impressionar</li>
+            <li>Respostas em horas, não em dias úteis</li>
+            <li>Automações que correm enquanto dormes</li>
+            <li>Sem contratos longos obrigatórios</li>
+          </ul>
+        </div>
+        <div class="who-cards">
+          <div class="who-card">
+            <div class="who-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Anti-fraude em Google Ads</h4>
+            <p>Sistema próprio que deteta e bloqueia cliques fraudulentos automaticamente — sem intervenção manual.</p>
+          </div>
+          <div class="who-card">
+            <div class="who-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h4>Gestão orientada a dados</h4>
+            <p>Cada campanha é gerida com base em dados reais — sem achismos, sem estratégias genéricas.</p>
+          </div>
+          <div class="who-card">
+            <div class="who-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <h4>IA aplicada ao negócio</h4>
+            <p>Automações, análise de dados e geração de conteúdo com IA — para fazer mais com menos pessoas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contacto">
+    <div class="cta-inner">
+      <div class="tag">Pronto para começar?</div>
+      <h2>Menos desperdício.<br><em>Mais resultados.</em></h2>
+      <p>Pede um diagnóstico gratuito. Analisamos o teu negócio e dizemos exatamente o que mudar — sem compromisso.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/351966726328?text=Olá,%20quero%20pedir%20um%20diagnóstico%20gratuito%20da%20Zivug." target="_blank" rel="noopener" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="mailto:geral@zivug.pt" class="btn-secondary">
+          Enviar email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">ZIVU<span>G</span></div>
+      <div class="footer-text">© 2025 Zivug. Todos os direitos reservados.</div>
+      <div class="footer-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function submitForm() {
+      const name = document.querySelector('input[type="text"]').value.trim();
+      const phone = document.querySelector('input[type="tel"]').value.trim();
+      const service = document.querySelector('select').value;
+
+      if (!name || !phone) {
+        alert('Preenche o nome e o telemóvel.');
+        return;
+      }
+
+      const msg = encodeURIComponent(
+        `Olá, sou ${name}. Quero pedir um diagnóstico gratuito da Zivug.\nServiço de interesse: ${service || 'Não especificado'}\nContacto: ${phone}`
+      );
+      window.open(`https://wa.me/351966726328?text=${msg}`, '_blank');
+    }
+
+    // Smooth header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.header');
+      if (window.scrollY > 60) {
+        header.style.background = 'rgba(8,8,16,0.95)';
+      } else {
+        header.style.background = 'rgba(8,8,16,0.8)';
+      }
+    });
+  </script>
+
+</body>
+</html>
